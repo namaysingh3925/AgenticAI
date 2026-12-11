@@ -1,4 +1,15 @@
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+// remark-gfm adds GitHub-flavored Markdown: tables, strikethrough, task lists and autolinks.
+// Wide tables scroll sideways instead of overflowing the card on small screens.
+const markdownComponents = {
+  table: ({ node: _node, ...props }) => (
+    <div className="overflow-x-auto">
+      <table {...props} />
+    </div>
+  ),
+};
 
 export default function ReportView({ report, loading }) {
   return (
@@ -8,7 +19,9 @@ export default function ReportView({ report, loading }) {
       </h2>
       {report ? (
         <article className="prose prose-slate max-w-none">
-          <ReactMarkdown>{report}</ReactMarkdown>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+            {report}
+          </ReactMarkdown>
         </article>
       ) : (
         <p className="text-sm text-slate-400">
