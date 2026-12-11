@@ -15,6 +15,9 @@ load_dotenv(Path(__file__).with_name(".env"))
 
 app = FastAPI(title="AI Research Assistant")
 
+# Free NVIDIA model on OpenRouter (fast). Override with OPENROUTER_MODEL, e.g. "openrouter/free".
+OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "nvidia/nemotron-3.5-lightning:free")
+
 origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
 app.add_middleware(
     CORSMiddleware,
@@ -44,7 +47,7 @@ async def ask_llm(role: str, prompt: str) -> str:
                     "X-Title": "AI Research Assistant",
                 },
                 json={
-                    "model": "openrouter/free",
+                    "model": OPENROUTER_MODEL,
                     "messages": [
                         {"role": "system", "content": f"You are a {role}."},
                         {"role": "user", "content": prompt},
