@@ -1,7 +1,15 @@
 import ReactMarkdown from "react-markdown";
+import rehypeRaw from "rehype-raw";
+import rehypeSanitize from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 
 // remark-gfm adds GitHub-flavored Markdown: tables, strikethrough, task lists and autolinks.
+// rehype-raw lets the AI's inline HTML (e.g. <br> inside table cells) render, and
+// rehype-sanitize then removes anything unsafe (scripts, event handlers, javascript: links)
+// using GitHub's allow-list. Keep sanitize AFTER raw.
+const remarkPlugins = [remarkGfm];
+const rehypePlugins = [rehypeRaw, rehypeSanitize];
+
 // Wide tables scroll sideways instead of overflowing the card on small screens.
 const markdownComponents = {
   table: ({ node: _node, ...props }) => (
@@ -19,7 +27,11 @@ export default function ReportView({ report, loading }) {
       </h2>
       {report ? (
         <article className="prose prose-slate max-w-none">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+          <ReactMarkdown
+            remarkPlugins={remarkPlugins}
+            rehypePlugins={rehypePlugins}
+            components={markdownComponents}
+          >
             {report}
           </ReactMarkdown>
         </article>
