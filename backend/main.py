@@ -40,7 +40,7 @@ async def ask_llm(role: str, prompt: str) -> str:
                 "https://openrouter.ai/api/v1/chat/completions",
                 headers={
                     "Authorization": f"Bearer {openrouter_key}",
-                    "HTTP-Referer": "http://localhost:5173",
+                    "HTTP-Referer": origins[0].strip() if origins else "http://localhost:5173",
                     "X-Title": "AI Research Assistant",
                 },
                 json={
